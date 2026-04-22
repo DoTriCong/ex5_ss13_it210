@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${editMode} ? 'Cap nhat don thuoc' : 'Them don thuoc moi'"></title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <aside class="sidebar">
+        <h1>Phong cap phat thuoc</h1>
+        <nav class="menu">
+            <a th:href="@{/prescriptions}">Danh sach don thuoc</a>
+            <a class="active" th:href="@{/prescriptions/new}">Them don thuoc moi</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <section class="form-card">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Nhap lieu don thuoc</p>
+                    <h2 th:text="${editMode} ? 'Cap nhat don thuoc' : 'Them don thuoc moi'"></h2>
+                </div>
+                <a class="secondary-link" th:href="@{/prescriptions}">Quay lai danh sach</a>
+            </div>
+
+            <form th:object="${form}"
+                  th:action="${editMode} ? @{/prescriptions/{id}(id=${form.id})} : @{/prescriptions}"
+                  method="post"
+                  class="grid-form">
+                <div class="full-width alert error" th:if="${#fields.hasGlobalErrors()}">
+                    <span th:each="err : ${#fields.globalErrors()}" th:text="${err}"></span>
+                </div>
+                <div>
+                    <label for="prescriptionCode">Ma don thuoc</label>
+                    <input id="prescriptionCode" th:field="*{prescriptionCode}" placeholder="VD: DT003">
+                    <p class="field-error" th:if="${#fields.hasErrors('prescriptionCode')}" th:errors="*{prescriptionCode}"></p>
+                </div>
+
+                <div>
+                    <label for="patientId">Benh nhan</label>
+                    <select id="patientId" th:field="*{patientId}">
+                        <option value="">-- Chon benh nhan --</option>
+                        <option th:each="patient : ${patients}" th:value="${patient.id}"
+                                th:text="${patient.patientCode + ' - ' + patient.fullName}"></option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}"></p>
+                </div>
+
+                <div>
+                    <label for="medicineId">Thuoc</label>
+                    <select id="medicineId" th:field="*{medicineId}">
+                        <option value="">-- Chon thuoc --</option>
+                        <option th:each="medicine : ${medicines}" th:value="${medicine.id}"
+                                th:text="${medicine.medicineCode + ' - ' + medicine.medicineName}"></option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('medicineId')}" th:errors="*{medicineId}"></p>
+                </div>
+
+                <div>
+                    <label for="prescribedDate">Ngay ke don</label>
+                    <input id="prescribedDate" type="date" th:field="*{prescribedDate}">
+                    <p class="field-error" th:if="${#fields.hasErrors('prescribedDate')}" th:errors="*{prescribedDate}"></p>
+                </div>
+
+                <div>
+                    <label for="quantity">So luong</label>
+                    <input id="quantity" type="number" min="0" th:field="*{quantity}">
+                    <p class="field-error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></p>
+                </div>
+
+                <div class="full-width">
+                    <label for="note">Ghi chu</label>
+                    <textarea id="note" th:field="*{note}" rows="4" placeholder="Huong dan su dung"></textarea>
+                </div>
+
+                <div class="full-width form-actions">
+                    <button type="submit" th:text="${editMode} ? 'Luu cap nhat' : 'Them don thuoc'"></button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

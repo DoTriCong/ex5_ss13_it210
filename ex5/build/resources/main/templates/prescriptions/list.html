@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quan ly don thuoc</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <aside class="sidebar">
+        <h1>Phong cap phat thuoc</h1>
+        <nav class="menu">
+            <a class="active" th:href="@{/prescriptions}">Danh sach don thuoc</a>
+            <a th:href="@{/prescriptions/new}">Them don thuoc moi</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Integrated CRUD</p>
+                <h2>Trang quan ly don thuoc</h2>
+                <p>Theo doi danh sach, tim nhanh theo ma benh nhan va thao tac chinh sua tren cung mot module.</p>
+            </div>
+            <form class="search-form" method="get" th:action="@{/prescriptions}">
+                <label for="patientCode">Tim theo ma benh nhan</label>
+                <div class="search-row">
+                    <input id="patientCode" name="patientCode" th:value="${patientCode}" placeholder="VD: BN001">
+                    <button type="submit">Tim kiem</button>
+                </div>
+            </form>
+        </section>
+
+        <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+
+        <section class="table-card">
+            <div class="section-header">
+                <h3>Danh sach don thuoc</h3>
+                <a class="primary-link" th:href="@{/prescriptions/new}">+ Them moi</a>
+            </div>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Ma don</th>
+                    <th>Benh nhan</th>
+                    <th>Thuoc</th>
+                    <th>Ngay ke</th>
+                    <th>So luong</th>
+                    <th>Thao tac</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(prescriptions)}">
+                    <td colspan="6" class="empty-state">Khong co don thuoc phu hop.</td>
+                </tr>
+                <tr th:each="prescription : ${prescriptions}">
+                    <td th:text="${prescription.prescriptionCode}"></td>
+                    <td>
+                        <strong th:text="${prescription.patient.fullName}"></strong>
+                        <div class="muted" th:text="${prescription.patient.patientCode}"></div>
+                    </td>
+                    <td>
+                        <strong th:text="${prescription.medicine.medicineName}"></strong>
+                        <div class="muted" th:text="${prescription.medicine.medicineCode + ' - ' + prescription.medicine.unit}"></div>
+                    </td>
+                    <td th:text="${prescription.prescribedDate}"></td>
+                    <td th:text="${prescription.quantity}"></td>
+                    <td class="actions">
+                        <a th:href="@{|/prescriptions/${prescription.id}|}">Xem</a>
+                        <a th:href="@{|/prescriptions/${prescription.id}/edit|}">Sua</a>
+                        <form th:action="@{|/prescriptions/${prescription.id}/delete|}" method="post">
+                            <button type="submit" class="danger-link">Xoa</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

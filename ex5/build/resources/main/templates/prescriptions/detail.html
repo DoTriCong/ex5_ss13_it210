@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiet don thuoc</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <aside class="sidebar">
+        <h1>Phong cap phat thuoc</h1>
+        <nav class="menu">
+            <a class="active" th:href="@{/prescriptions}">Danh sach don thuoc</a>
+            <a th:href="@{/prescriptions/new}">Them don thuoc moi</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <section class="detail-card">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Chi tiet don thuoc</p>
+                    <h2 th:text="${prescription.prescriptionCode}"></h2>
+                </div>
+                <div class="inline-actions">
+                    <a class="secondary-link" th:href="@{|/prescriptions/${prescription.id}/edit|}">Sua don</a>
+                    <a class="secondary-link" th:href="@{/prescriptions}">Quay lai</a>
+                </div>
+            </div>
+
+            <div class="detail-grid">
+                <div>
+                    <span class="label">Benh nhan</span>
+                    <strong th:text="${prescription.patient.fullName}"></strong>
+                    <p th:text="${prescription.patient.patientCode}"></p>
+                </div>
+                <div>
+                    <span class="label">Thuoc</span>
+                    <strong th:text="${prescription.medicine.medicineName}"></strong>
+                    <p th:text="${prescription.medicine.medicineCode + ' - ' + prescription.medicine.unit}"></p>
+                </div>
+                <div>
+                    <span class="label">Ngay ke don</span>
+                    <strong th:text="${prescription.prescribedDate}"></strong>
+                </div>
+                <div>
+                    <span class="label">So luong</span>
+                    <strong th:text="${prescription.quantity}"></strong>
+                </div>
+                <div class="full-width">
+                    <span class="label">Ghi chu</span>
+                    <p th:text="${prescription.note != null && !prescription.note.isBlank() ? prescription.note : 'Khong co ghi chu'}"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

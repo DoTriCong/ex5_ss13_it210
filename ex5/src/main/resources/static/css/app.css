@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.page-shell {
+    padding: 16px;
+}
+
+.sidebar {
+    margin-bottom: 16px;
+}
+
+.sidebar h1 {
+    margin: 0 0 12px;
+    font-size: 24px;
+}
+
+.menu a {
+    margin-right: 12px;
+}
+
+.content {
+    max-width: 1000px;
+}
+
+.hero-card,
+.table-card,
+.form-card,
+.detail-card {
+    margin-bottom: 16px;
+}
+
+.search-row,
+.section-header,
+.actions,
+.inline-actions,
+.form-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.grid-form {
+    display: grid;
+    gap: 12px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    padding: 6px 8px;
+    font: inherit;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.field-error {
+    color: red;
+    margin: 4px 0 0;
+}
+
+.alert {
+    margin: 8px 0;
+}
+
+.muted,
+.label {
+    color: #555;
+}
